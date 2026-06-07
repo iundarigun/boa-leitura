@@ -8,9 +8,8 @@ import org.springframework.data.jpa.repository.EntityGraph
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor
 import org.springframework.data.jpa.repository.Query
-import org.springframework.lang.Nullable
 import java.time.LocalDate
-import java.util.*
+import java.util.Optional
 
 interface ReadingRepository : JpaRepository<ReadingEntity, Long>, JpaSpecificationExecutor<ReadingEntity> {
     fun findByBookIdAndDateRead(bookId: Long, dateRead: LocalDate): Optional<ReadingEntity>
@@ -19,7 +18,7 @@ interface ReadingRepository : JpaRepository<ReadingEntity, Long>, JpaSpecificati
 
     @EntityGraph(attributePaths = ["book", "book.author", "book.saga", "book.genre"])
     override fun findAll(
-        @Nullable specification: Specification<ReadingEntity>?,
+        specification: Specification<ReadingEntity>,
         pageable: Pageable
     ): Page<ReadingEntity>
 

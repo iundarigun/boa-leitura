@@ -4,22 +4,17 @@ import cat.iundarigun.boaleitura.infrastructure.rest.client.dto.openlibrary.Book
 import cat.iundarigun.boaleitura.infrastructure.rest.client.dto.openlibrary.SearchResponse
 import org.slf4j.LoggerFactory
 import org.springframework.http.MediaType
-import org.springframework.retry.annotation.Backoff
-import org.springframework.retry.annotation.Recover
-import org.springframework.retry.annotation.Retryable
+import org.springframework.resilience.annotation.Retryable
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.service.annotation.HttpExchange
 
 interface OpenLibraryClient {
     @Retryable(
-        retryFor = [Exception::class],
-        maxAttempts = 3,
-        backoff = Backoff(
-            delayExpression = "512",
-            multiplierExpression = "2",
-            maxDelayExpression = "16000"
-        ),
-        recover = "defaultResultSearchByKey"
+        includes = [Exception::class],
+        maxRetries = 3,
+        delay = 512,
+        multiplier = 2.0,
+        maxDelay = 16000,
     )
     @HttpExchange(
         method = "GET",
@@ -34,14 +29,11 @@ interface OpenLibraryClient {
     ): Map<String, BookResponse>
 
     @Retryable(
-        retryFor = [Exception::class],
-        maxAttempts = 3,
-        backoff = Backoff(
-            delayExpression = "512",
-            multiplierExpression = "2",
-            maxDelayExpression = "16000"
-        ),
-        recover = "defaultResultSearchByTitle"
+        includes = [Exception::class],
+        maxRetries = 3,
+        delay = 512,
+        multiplier = 2.0,
+        maxDelay = 16000,
     )
     @HttpExchange(
         method = "GET",
@@ -50,18 +42,6 @@ interface OpenLibraryClient {
         contentType = MediaType.APPLICATION_JSON_VALUE
     )
     fun searchByTitle(@RequestParam("title") title: String): SearchResponse
-
-    @Recover
-    fun defaultResultSearchByKey(): Map<String, BookResponse> {
-        logger.warn("defaultResultSearchByKey")
-        return mapOf()
-    }
-
-    @Recover
-    fun defaultResultSearchByTitle(): SearchResponse {
-        logger.warn("defaultResultSearchByTitle")
-        return SearchResponse()
-    }
 
     companion object {
         val logger = LoggerFactory.getLogger(GoogleApiClient::class.java)

@@ -1,6 +1,5 @@
 package cat.iundarigun.boaleitura.infrastructure.database.entity
 
-import io.hypersistence.utils.hibernate.type.array.ListArrayType
 import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
@@ -8,7 +7,6 @@ import jakarta.persistence.Id
 import jakarta.persistence.ManyToOne
 import jakarta.persistence.Version
 import org.hibernate.annotations.CreationTimestamp
-import org.hibernate.annotations.Type
 import org.hibernate.annotations.UpdateTimestamp
 import java.time.LocalDateTime
 
@@ -27,10 +25,8 @@ data class ToBeReadEntity(
     @ManyToOne
     var book: BookEntity,
 
-    @Type(ListArrayType::class)
     var platforms: List<String> = emptyList(),
 
-    @Type(ListArrayType::class)
     var tags: List<String> = emptyList(),
 
     var notes: String? = null,

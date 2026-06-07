@@ -8,12 +8,11 @@ import org.springframework.data.jpa.repository.EntityGraph
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor
 import org.springframework.data.jpa.repository.Query
-import org.springframework.lang.Nullable
 
 interface ToBeReadRepository : JpaRepository<ToBeReadEntity, Long>, JpaSpecificationExecutor<ToBeReadEntity> {
     @EntityGraph(attributePaths = ["book", "book.author", "book.saga", "book.genre"])
     override fun findAll(
-        @Nullable specification: Specification<ToBeReadEntity>?,
+        specification: Specification<ToBeReadEntity>,
         pageable: Pageable
     ): Page<ToBeReadEntity>
 

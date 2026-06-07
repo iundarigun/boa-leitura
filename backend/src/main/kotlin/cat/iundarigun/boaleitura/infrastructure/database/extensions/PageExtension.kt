@@ -14,7 +14,7 @@ fun PageRequest.toPageable() =
         Sort.by(if (directionAsc) Order.asc(this.order) else Order.desc(this.order)),
     )
 
-fun <T> Page<T>.toPageResponse(): PageResponse<T> =
+fun <T : Any> Page<T>.toPageResponse(): PageResponse<T> =
         PageResponse(
             content = this.content,
             totalPages = this.totalPages,

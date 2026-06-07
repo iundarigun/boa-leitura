@@ -26,6 +26,7 @@ val jobrunrVersion = "8.6.1"
 val archUnitVersion = "1.4.2"
 val hypersistenceUtilHibernateVersion = "3.15.3"
 val restAssuredVersion = "5.5.7"
+val groovyVersion = "4.0.28"
 
 dependencies {
 	implementation("org.jetbrains.kotlin:kotlin-reflect")
@@ -43,7 +44,6 @@ dependencies {
 	runtimeOnly("org.postgresql:postgresql")
 	implementation("io.hypersistence:hypersistence-utils-hibernate-71:$hypersistenceUtilHibernateVersion")
 
-//	implementation("org.flywaydb:flyway-core")
 	implementation("org.flywaydb:flyway-database-postgresql")
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
 
@@ -64,6 +64,9 @@ dependencies {
 	testImplementation("org.testcontainers:testcontainers-postgresql")
 
 	testImplementation("io.rest-assured:rest-assured:$restAssuredVersion")
+	testImplementation("org.apache.groovy:groovy:${groovyVersion}")
+	testImplementation("org.apache.groovy:groovy-json:${groovyVersion}")
+	testImplementation("org.apache.groovy:groovy-xml:${groovyVersion}")
 	testImplementation("com.tngtech.archunit:archunit:$archUnitVersion")
 }
 

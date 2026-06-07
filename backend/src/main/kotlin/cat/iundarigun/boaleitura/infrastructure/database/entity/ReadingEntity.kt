@@ -36,7 +36,7 @@ data class ReadingEntity(
 
     var language: String? = null,
 
-    var rereading: Boolean? = null,
+    var rereading: Boolean = false,
 
     @CreationTimestamp
     var createdAt: LocalDateTime = LocalDateTime.now(),

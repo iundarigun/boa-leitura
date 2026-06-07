@@ -109,7 +109,7 @@ INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at
 INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (127, 'Jacqueline Harpman', 'FEMALE', 'BE', '2025-10-17 10:46:46.909418', '2025-11-13 17:59:45.997383', 2);
 INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (166, 'Yuval Noah Harari', 'MALE', 'IL', '2025-10-18 08:14:59.961107', '2025-10-18 08:14:59.961125', 0);
 INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (167, 'Ali Hazelwood', 'FEMALE', 'IT', '2025-10-19 19:16:02.228926', '2025-11-13 17:53:55.679457', 2);
-INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (171, 'Michael J. Sullivan', null, null, '2025-10-21 20:31:09.230271', '2025-10-21 20:31:09.230286', 0);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (171, 'Michael J. Sullivan', 'MALE', 'US', '2025-10-21 20:31:09.230271', '2026-02-22 22:27:20.083959', 1);
 INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (186, 'Octavia E. Butler', null, null, '2025-10-30 21:46:00.317824', '2025-10-30 21:46:00.317834', 0);
 INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (187, 'Sario Ferreira', null, null, '2025-11-01 21:17:07.285903', '2025-11-01 21:17:07.285910', 0);
 INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (190, 'Pittacus Lore', null, null, '2025-11-01 21:22:35.660728', '2025-11-01 21:22:35.660733', 0);
@@ -195,3 +195,19 @@ INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at
 INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (426, 'Alejandro Candela', 'MALE', 'ES', '2026-02-15 19:58:34.263440', '2026-02-15 19:58:34.263448', 0);
 INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (427, 'Gil Pratsobrerroca', null, null, '2026-02-18 20:19:42.225023', '2026-02-18 20:19:42.225029', 0);
 INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (428, 'Santiago Díaz', null, null, '2026-02-18 20:21:39.428318', '2026-02-18 20:21:39.428324', 0);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (429, 'Robert Louis Stevenson', 'MALE', 'GB', '2026-03-10 22:56:49.304973', '2026-03-10 22:56:49.304998', 0);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (430, 'David Sanz', 'MALE', 'ES', '2026-03-14 10:24:18.659954', '2026-03-14 10:24:18.659961', 0);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (431, 'Jaume Sues Caula', 'MALE', 'ES', '2026-03-31 11:45:39.433611', '2026-03-31 11:45:39.433621', 0);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (432, 'Catriona Ward', 'FEMALE', 'US', '2026-04-06 20:22:12.527875', '2026-04-06 20:22:12.527880', 0);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (433, 'Isabel Del Rio', 'FEMALE', 'ES', '2026-04-06 20:26:40.640853', '2026-04-06 20:26:40.640858', 0);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (436, 'Enrique Andújar', 'MALE', 'ES', '2026-04-07 11:25:59.657889', '2026-04-07 11:25:59.657891', 0);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (437, 'Ana Paula Maia', 'FEMALE', 'BR', '2026-04-13 06:31:49.224152', '2026-04-13 06:31:49.224160', 0);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (438, 'V. E. Schwab', null, null, '2026-04-16 15:46:06.878968', '2026-04-16 15:46:06.878973', 0);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (439, 'Carlos di Urarte', 'MALE', 'ES', '2026-04-23 06:57:45.154204', '2026-04-23 06:57:45.154210', 0);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (440, 'Maribel Torres', null, null, '2026-04-25 11:37:12.788601', '2026-04-25 11:37:12.788603', 0);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (441, 'Eulàlia Comas', 'FEMALE', 'ES', '2026-04-25 11:43:52.462865', '2026-05-02 18:28:19.474422', 1);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (442, 'A. G. Riddle', 'MALE', 'US', '2026-05-15 17:45:47.257150', '2026-05-15 17:45:47.257166', 0);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (443, 'Miguel Espinosa Baldo', 'MALE', null, '2026-05-15 18:02:55.299393', '2026-05-15 18:02:55.299405', 0);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (444, 'Mark Henwick', 'MALE', null, '2026-05-15 18:09:21.840952', '2026-05-15 18:09:21.840975', 0);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (445, 'Carlo Rovelli', 'MALE', 'IT', '2026-05-18 21:42:34.918164', '2026-05-18 21:42:34.918170', 0);
+INSERT INTO public.author (id, name, gender, nationality, created_at, updated_at, version) VALUES (446, 'Kass Morgan', 'FEMALE', 'US', '2026-05-27 11:26:04.953961', '2026-05-27 11:26:04.953966', 0);

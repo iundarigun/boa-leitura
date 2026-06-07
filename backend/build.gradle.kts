@@ -1,9 +1,9 @@
 plugins {
-	kotlin("jvm") version "2.0.21"
-	kotlin("plugin.spring") version "2.0.21"
-	id("org.springframework.boot") version "3.5.7"
+	kotlin("jvm") version "2.2.21"
+	kotlin("plugin.spring") version "2.2.21"
+	id("org.springframework.boot") version "4.0.6"
 	id("io.spring.dependency-management") version "1.1.7"
-	kotlin("plugin.jpa") version "2.0.21"
+	kotlin("plugin.jpa") version "2.2.21"
 	id("io.gitlab.arturbosch.detekt") version "1.23.8"
 }
 
@@ -52,6 +52,7 @@ dependencies {
 
 	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springdocOpenapiStarterWebmvcUIVersion")
 
+//	detekt("org.jetbrains.kotlin:kotlin-compiler-embeddable:2.2.21")
 	detektPlugins("io.gitlab.arturbosch.detekt:detekt-formatting:$detektVersion")
 
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -76,6 +77,12 @@ kotlin {
 detekt {
 	source = files("src/main/kotlin", "src/test/kotlin")
 	config = files("custom-detekt.yaml")
+}
+
+allOpen {
+	annotation("jakarta.persistence.Entity")
+	annotation("jakarta.persistence.MappedSuperclass")
+	annotation("jakarta.persistence.Embeddable")
 }
 
 tasks.withType<Test> {

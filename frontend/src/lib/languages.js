@@ -6,7 +6,8 @@ export const LANGUAGES = [
   { code: "fr", label: "Français" },
   { code: "ru", label: "Russian" },
   { code: "ja", label: "Japanese" },
-  { code: "nl", label: "Dutch"}
+  { code: "nl", label: "Dutch"},
+  { code: "it", label: "Italian" },
 ];
 
 export function getLanguageDisplay(code) {

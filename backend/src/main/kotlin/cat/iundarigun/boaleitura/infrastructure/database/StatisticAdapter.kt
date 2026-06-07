@@ -247,12 +247,5 @@ class StatisticAdapter(private val jdbcTemplate: NamedParameterJdbcTemplate) : S
 
     companion object {
         val NUMBER_OF_PAGES = listOf(150, 350, 500)
-        private fun rereadSubquery(currentReadingAlias: String): String = """ 
-            SELECT count(1) FROM reading past_reading
-            WHERE past_reading.date_read < $currentReadingAlias.date_read AND
-                  past_reading.book_id = $currentReadingAlias.book_id     AND
-                  past_reading.user_id = $currentReadingAlias.user_id  """
-
-
     }
 }

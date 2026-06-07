@@ -6,7 +6,6 @@ import cat.iundarigun.boaleitura.domain.response.ReadingResponse
 import cat.iundarigun.boaleitura.domain.response.ReadingSummaryResponse
 import cat.iundarigun.boaleitura.infrastructure.database.entity.BookEntity
 import cat.iundarigun.boaleitura.infrastructure.database.entity.ReadingEntity
-import org.springframework.data.convert.ConverterBuilder.reading
 
 fun ReadingEntity.toSummaryResponse(): ReadingSummaryResponse =
     ReadingSummaryResponse(

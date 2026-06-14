@@ -12,8 +12,8 @@ data class SearchResponse(
 
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy::class)
 data class DocumentResponse(
-    val authorKey: List<String> = emptyList(),
-    val authorName: List<String> = emptyList(),
+    val authorKey: List<String>? = emptyList(),
+    val authorName: List<String>? = emptyList(),
     val coverEditionKey: String? = null,
     val title: String
 )

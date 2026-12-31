@@ -15,7 +15,7 @@ class SecurityAdapter(
 ) : SecurityPort {
 
     override fun encryptPassword(password: String): String =
-        passwordEncoder.encode(password)
+        passwordEncoder.encode(password) ?: throw RuntimeException("Error encrypting password")
 
     override fun matches(loginPassword: String, savedEncryptedPassword: String): Boolean =
         passwordEncoder.matches(loginPassword, savedEncryptedPassword)

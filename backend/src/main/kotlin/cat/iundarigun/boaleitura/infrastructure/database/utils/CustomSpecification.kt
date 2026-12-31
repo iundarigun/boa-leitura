@@ -5,7 +5,7 @@ import jakarta.persistence.criteria.JoinType
 import jakarta.persistence.criteria.Root
 import org.springframework.data.jpa.domain.Specification
 
-fun <T> specLike(value: String?, fieldName: String) = Specification<T> { root, _, criteriaBuilder ->
+fun <T : Any> specLike(value: String?, fieldName: String) = Specification<T> { root, _, criteriaBuilder ->
     if (value.isNullOrBlank().not()) {
         criteriaBuilder.and(
             criteriaBuilder.like(criteriaBuilder.upper(root.get(fieldName)), "%${value?.uppercase()}%")
@@ -15,7 +15,7 @@ fun <T> specLike(value: String?, fieldName: String) = Specification<T> { root, _
     }
 }
 
-fun <T> specContainsAny(values: List<String>?, fieldName: String) = Specification<T> { root, _, criteriaBuilder ->
+fun <T : Any> specContainsAny(values: List<String>?, fieldName: String) = Specification<T> { root, _, criteriaBuilder ->
     if (!values.isNullOrEmpty()) {
         val arrayLiteral = "{" + values.joinToString(",") + "}"
         /*
@@ -34,7 +34,7 @@ fun <T> specContainsAny(values: List<String>?, fieldName: String) = Specificatio
 }
 
 @Suppress("SpreadOperator")
-fun <T> specLikeWithOrFields(value: String?, vararg fieldNames: String): Specification<T> =
+fun <T : Any> specLikeWithOrFields(value: String?, vararg fieldNames: String): Specification<T> =
     Specification<T> { root, _, criteriaBuilder ->
         if (fieldNames.size < 2) {
             throw IllegalArgumentException("At least 2 fields must be specified")
@@ -65,7 +65,7 @@ fun <T> specLikeWithOrFields(value: String?, vararg fieldNames: String): Specifi
         }
     }
 
-fun <T> specExistsOrNot(exists: Boolean?, fieldListName: String, countFieldName: String = "id") =
+fun <T : Any> specExistsOrNot(exists: Boolean?, fieldListName: String, countFieldName: String = "id") =
     Specification<T> { root, _, criteriaBuilder ->
         exists?.let {
             val join: Join<T, Any> = root.join(fieldListName, JoinType.LEFT)
@@ -77,7 +77,7 @@ fun <T> specExistsOrNot(exists: Boolean?, fieldListName: String, countFieldName:
         } ?: criteriaBuilder.and()
     }
 
-fun <T> specIs(condition: Boolean?, fieldName: String) =
+fun <T : Any> specIs(condition: Boolean?, fieldName: String) =
     Specification<T> { root, _, criteriaBuilder ->
         condition?.let {
             criteriaBuilder.and(
@@ -86,17 +86,17 @@ fun <T> specIs(condition: Boolean?, fieldName: String) =
         } ?: criteriaBuilder.and()
     }
 
-fun <T> specIsNull(fieldName: String) =
+fun <T : Any> specIsNull(fieldName: String) =
     Specification<T> { root, _, criteriaBuilder ->
         criteriaBuilder.and(criteriaBuilder.isNull(root.get<Any>(fieldName)))
     }
 
-fun <T> specIsNotNull(fieldName: String) =
+fun <T : Any> specIsNotNull(fieldName: String) =
     Specification<T> { root, _, criteriaBuilder ->
         criteriaBuilder.and(criteriaBuilder.isNotNull(root.get<Any>(fieldName)))
     }
 
-fun <T, V : Comparable<V>> specGreaterOrEqualsThan(value: V?, fieldName: String) =
+fun <T : Any, V : Comparable<V>> specGreaterOrEqualsThan(value: V?, fieldName: String) =
     Specification<T> { root, _, criteriaBuilder ->
         value?.let {
             criteriaBuilder.and(
@@ -105,7 +105,7 @@ fun <T, V : Comparable<V>> specGreaterOrEqualsThan(value: V?, fieldName: String)
         } ?: criteriaBuilder.and()
     }
 
-fun <T, V : Comparable<V>> specLessOrEqualsThan(value: V?, fieldName: String) =
+fun <T : Any, V : Comparable<V>> specLessOrEqualsThan(value: V?, fieldName: String) =
     Specification<T> { root, _, criteriaBuilder ->
         value?.let {
             criteriaBuilder.and(

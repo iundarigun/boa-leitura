@@ -8,13 +8,13 @@ import cat.iundarigun.boaleitura.domain.response.ToBeReadResponse
 import cat.iundarigun.boaleitura.domain.security.loggedUser
 import cat.iundarigun.boaleitura.exception.ToBeReadAlreadyExistsException
 import cat.iundarigun.boaleitura.exception.ToBeReadLimitReachedException
-import cat.iundarigun.boaleitura.exception.UserNotFoundException
 import org.springframework.stereotype.Component
 
 @Component
 class AddToBeReadUseCaseImpl(
     private val toBeReadPort: ToBeReadPort,
-    private val userPort: UserPort) : AddToBeReadUseCase {
+    private val userPort: UserPort
+) : AddToBeReadUseCase {
 
     override fun execute(request: ToBeReadRequest): ToBeReadResponse {
         if (toBeReadPort.existsByBook(request.bookId)) {

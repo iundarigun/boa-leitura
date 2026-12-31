@@ -2,6 +2,8 @@ package cat.iundarigun.boaleitura.infrastructure.rest.client
 
 import cat.iundarigun.boaleitura.application.port.output.BookInformationPort
 import cat.iundarigun.boaleitura.domain.model.BookInformation
+import cat.iundarigun.boaleitura.infrastructure.rest.client.dto.googleapi.GoogleApiResponse
+import cat.iundarigun.boaleitura.infrastructure.rest.client.dto.openlibrary.SearchResponse
 import cat.iundarigun.boaleitura.infrastructure.rest.client.extensions.toBookInformation
 import cat.iundarigun.boaleitura.infrastructure.rest.client.spec.GoogleApiClient
 import cat.iundarigun.boaleitura.infrastructure.rest.client.spec.OpenLibraryClient
@@ -23,7 +25,9 @@ class BookInformationAdapter(
         if (searchByIsbn.isNotEmpty()) {
             return searchByIsbn
         }
-        val googleApiResponse = googleApiClient.searchByIsbn(isbn)
+        val googleApiResponse = runCatching {
+            googleApiClient.searchByIsbn(isbn)
+        }.getOrElse { GoogleApiResponse(items = emptyList()) }
         return googleApiResponse.items.map { it.toBookInformation() }
     }
 
@@ -45,7 +49,9 @@ class BookInformationAdapter(
         title: String,
         author: String?
     ): List<BookInformation> {
-        val searchByTitle = openLibraryClient.searchByTitle(title)
+        val searchByTitle = runCatching {
+            openLibraryClient.searchByTitle(title)
+        }.getOrElse { SearchResponse() }
             .also {
                 logger.info("openLibrary find ${it.docs.size} docs")
             }
@@ -54,19 +60,22 @@ class BookInformationAdapter(
                 it.coverEditionKey != null
             }.filter { doc ->
                 title.similarityRatio(doc.title) > RATIO_THRESHOLD &&
-                        (author.isNullOrBlank() || doc.authorName.any { author.similarityRatio(it) > RATIO_THRESHOLD })
+                        (author.isNullOrBlank() ||
+                                (doc.authorName.isNullOrEmpty()
+                                    .not() && doc.authorName.any { author.similarityRatio(it) > RATIO_THRESHOLD }))
             }.also {
                 logger.info("openLibrary filterSimilarity ${it.size} docs")
             }
-        return filteredDocs.map { searchByKey(it.coverEditionKey!!) }.flatten()
+        return filteredDocs.flatMap { searchByKey(it.coverEditionKey!!) }
     }
 
     private fun searchByKey(key: String): List<BookInformation> {
-        val searchByIsbn = openLibraryClient.searchByKey(key)
+        val searchByIsbn = runCatching { openLibraryClient.searchByKey(key) }.getOrElse { emptyMap() }
         return searchByIsbn.values.map {
             if (it.getIsbn() != null) {
-                val googleApiResponse = googleApiClient.searchByIsbn(it.getIsbn()!!)
-                    .items.firstOrNull()
+                val googleApiResponse = runCatching {
+                        googleApiClient.searchByIsbn(it.getIsbn()!!).items.firstOrNull()
+                    }.getOrNull()
                 it.toBookInformation(googleApiResponse)
             } else {
                 it.toBookInformation()
@@ -80,8 +89,11 @@ class BookInformationAdapter(
         isbnList: List<String> = emptyList()
     ): List<BookInformation> {
         logger.info("searchByUsingGoogleApi for author: $title, author: $author")
-        val searchByTitle = googleApiClient.searchByTitle(title)
+        val searchByTitle = runCatching {
+            googleApiClient.searchByTitle(title)
+        }.getOrElse { GoogleApiResponse(items = emptyList()) }
             .also { logger.info("googleApi find ${it.items.size} items") }
+
         return searchByTitle.items
             .filter { item -> item.getIsbn().isNullOrBlank() || !isbnList.contains(item.getIsbn()) }
             .filter { item ->

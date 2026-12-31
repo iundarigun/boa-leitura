@@ -11,10 +11,10 @@ fun PageRequest.toPageable() =
     DataPageRequest.of(
         this.page - 1,
         this.size,
-        Sort.by(if (directionAsc) Order.asc(this.order) else Order.desc(this.order)),
+        Sort.by(if (directionAsc) Order.asc(this.order) else Order.desc(this.order), Order.asc("id")),
     )
 
-fun <T> Page<T>.toPageResponse(): PageResponse<T> =
+fun <T : Any> Page<T>.toPageResponse(): PageResponse<T> =
         PageResponse(
             content = this.content,
             totalPages = this.totalPages,

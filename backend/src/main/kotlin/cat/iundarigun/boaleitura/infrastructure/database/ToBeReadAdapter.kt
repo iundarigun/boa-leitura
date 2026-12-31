@@ -1,6 +1,8 @@
 package cat.iundarigun.boaleitura.infrastructure.database
 
 import cat.iundarigun.boaleitura.application.port.output.ToBeReadPort
+import cat.iundarigun.boaleitura.domain.extensions.shiftDown
+import cat.iundarigun.boaleitura.domain.extensions.shiftUp
 import cat.iundarigun.boaleitura.domain.request.PageRequest
 import cat.iundarigun.boaleitura.domain.request.ToBeReadReorderRequest
 import cat.iundarigun.boaleitura.domain.request.ToBeReadRequest
@@ -125,10 +127,4 @@ class ToBeReadAdapter(
 
         toBeReadRepository.save(tbr)
     }
-
-    private fun List<ToBeReadEntity>.shiftUp(): List<ToBeReadEntity> =
-        listOf(last()) + dropLast(1)
-
-    private fun List<ToBeReadEntity>.shiftDown(): List<ToBeReadEntity> =
-        drop(1) + first()
 }

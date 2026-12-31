@@ -60,7 +60,7 @@ class ReadingAdapter(
             ),
             specGreaterOrEqualsThan(dateFrom, "dateRead"),
             specLessOrEqualsThan(dateTo, "dateRead"),
-            specIs(rereading, "rereading" )
+            specIs(rereading, "rereading")
         )
 
         return readingRepository.findAll(specifications, pageRequest.toPageable())
@@ -79,7 +79,7 @@ class ReadingAdapter(
         val book = bookRepository.findById(request.bookId)
             .orElseThrow { throw BookNotFoundException(request.bookId) }
 
-        val rereading = readingRepository.existsByIdIsNotAndBookIdAndDateReadLessThan(id,book.id, request.dateRead)
+        val rereading = readingRepository.existsByIdIsNotAndBookIdAndDateReadLessThan(id, book.id, request.dateRead)
         val reading = if (id == null) {
             readingRepository.save(request.toReading(book, rereading))
         } else {

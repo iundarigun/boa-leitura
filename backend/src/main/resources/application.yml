@@ -10,10 +10,14 @@ spring:
     open-in-view: false
     properties:
       hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+      hibernate.default_batch_fetch_size: 50
   flyway:
     url: ${spring.datasource.url}
     user: ${spring.datasource.username}
     password: ${spring.datasource.password}
+  jackson:
+    deserialization:
+      fail-on-null-for-primitives: false
 
 restClient:
   openLibrary:

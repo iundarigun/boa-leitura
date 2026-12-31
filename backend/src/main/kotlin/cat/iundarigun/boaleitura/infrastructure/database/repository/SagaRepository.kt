@@ -7,7 +7,6 @@ import org.springframework.data.jpa.domain.Specification
 import org.springframework.data.jpa.repository.EntityGraph
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor
-import org.springframework.lang.Nullable
 
 interface SagaRepository : JpaRepository<SagaEntity, Long>, JpaSpecificationExecutor<SagaEntity> {
     @EntityGraph(attributePaths = ["statuses"])
@@ -15,6 +14,5 @@ interface SagaRepository : JpaRepository<SagaEntity, Long>, JpaSpecificationExec
     fun existsByName(name: String): Boolean
     @EntityGraph(attributePaths = ["books"])
     fun findByIdOrderByBooksSagaOrder(id: Long): SagaEntity?
-    @EntityGraph(attributePaths = ["statuses"])
-    override fun findAll(@Nullable specification: Specification<SagaEntity>?, pageable: Pageable): Page<SagaEntity>
+    override fun findAll(specification: Specification<SagaEntity>, pageable: Pageable): Page<SagaEntity>
 }

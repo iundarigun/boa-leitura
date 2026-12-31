@@ -26,7 +26,7 @@ class DataFactory(
 ) {
     init {
         userId =
-            userRepository.save(UserEntity(username = "admin", encryptedPassword = passwordEncoder.encode("admin"))).id
+            userRepository.save(UserEntity(username = "admin", encryptedPassword = passwordEncoder.encode("admin")?:"")).id
     }
 
     fun clean() {

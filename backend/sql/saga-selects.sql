@@ -52,6 +52,7 @@ LEFT JOIN saga_status ss on
 WHERE
 --     saga_order = 1 AND
     r.user_id = 1 AND
+    r.rereading is false and
     b.saga_main_title IS TRUE          AND
     date_part('year', r.date_read) = 2026 AND
     ss.status != 'READ_AS_STANDALONE'
@@ -69,8 +70,8 @@ LEFT JOIN saga_status ss on
     s.id = ss.saga_id AND ss.user_id = 1
 WHERE
     b.saga_order = 1 AND
+    b.saga_main_title IS TRUE  AND
     r.user_id = 1 AND
-    b.saga_main_title IS TRUE          AND
     r.rereading is false and
     date_part('year', r.date_read) = 2026 AND
     ss.status != 'READ_AS_STANDALONE' AND

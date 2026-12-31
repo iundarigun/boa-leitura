@@ -14,6 +14,5 @@ interface SagaRepository : JpaRepository<SagaEntity, Long>, JpaSpecificationExec
     fun existsByName(name: String): Boolean
     @EntityGraph(attributePaths = ["books"])
     fun findByIdOrderByBooksSagaOrder(id: Long): SagaEntity?
-    @EntityGraph(attributePaths = ["statuses"])
     override fun findAll(specification: Specification<SagaEntity>, pageable: Pageable): Page<SagaEntity>
 }

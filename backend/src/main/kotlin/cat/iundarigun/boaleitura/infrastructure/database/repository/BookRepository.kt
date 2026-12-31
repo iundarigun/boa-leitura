@@ -14,7 +14,7 @@ interface BookRepository : JpaRepository<BookEntity, Long>, JpaSpecificationExec
     fun countByAuthorId(authorId: Long): Int
     fun countByGenreId(id: Long): Int
     fun countBySagaId(id: Long): Int
-    @EntityGraph(attributePaths = ["author", "saga", "genre", "readings"])
+    @EntityGraph(attributePaths = ["author", "saga", "genre"])
     override fun findAll(specification: Specification<BookEntity>, pageable: Pageable): Page<BookEntity>
     fun existsByIsbn(isbn: String): Boolean
     fun findByIsbn(isbn: String): BookEntity?
